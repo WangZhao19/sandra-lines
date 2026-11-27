@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sandra’s Lines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDF0F3;--surface:#FFFFFF;--ink:#18202B;--muted:#5E6877;--line:#D5DAE1;--chip:#E2E6EC;
+  --accent:#2446C7;--accent-ink:#FFFFFF;--cap-bg:#0E131A;--cap-ink:#FFFFFF;
+  --red:#D93A3F;--green:#1E8E52;
+  --en:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --zh:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --tabbar:64px;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1318;--surface:#171C23;--ink:#E7EBF0;--muted:#98A2B1;--line:#2A313B;--chip:#232A33;
+    --accent:#8AA3FF;--accent-ink:#0F1318;--cap-bg:#000000;--cap-ink:#FFFFFF;--red:#FF6B6F;--green:#3DD68C;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1318;--surface:#171C23;--ink:#E7EBF0;--muted:#98A2B1;--line:#2A313B;--chip:#232A33;
+  --accent:#8AA3FF;--accent-ink:#0F1318;--cap-bg:#000000;--cap-ink:#FFFFFF;--red:#FF6B6F;--green:#3DD68C;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--zh);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.en{font-family:var(--en)}
+
+/* ---------- shell ---------- */
+.shell{display:block}
+.side{display:none}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem .5rem}
+.top h1{font-size:1.125rem;margin:0;font-weight:700;letter-spacing:.01em;flex:1}
+main{padding:0 1rem calc(var(--tabbar) + 1.5rem)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:var(--tabbar);text-decoration:none;color:var(--muted);font-size:.8125rem;position:relative}
+.tabbar a .n{font-family:var(--en);font-size:.6875rem;opacity:.8}
+.tabbar a[aria-current="page"]{color:var(--accent);font-weight:700}
+.tabbar a[aria-current="page"]::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--accent)}
+
+.switch{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;color:var(--muted);cursor:pointer;user-select:none;white-space:nowrap}
+.switch input{appearance:none;width:38px;height:22px;border-radius:11px;background:var(--chip);border:1px solid var(--line);position:relative;margin:0;cursor:pointer;transition:background .15s}
+.switch input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.switch input:checked{background:var(--accent);border-color:var(--accent)}
+.switch input:checked::after{transform:translateX(16px)}
+
+/* ---------- tools ---------- */
+.tools{display:flex;flex-direction:column;gap:.6rem;margin:.25rem 0 1rem}
+.search{width:100%;padding:.6rem .85rem;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.9375rem}
+.search::placeholder{color:var(--muted)}
+.chips{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;margin:0 -1rem;padding:0 1rem}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid transparent;background:var(--chip);color:var(--ink);border-radius:999px;padding:.3rem .8rem;font-size:.875rem;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.chip .c{font-family:var(--en);opacity:.65;margin-left:.3em;font-size:.8125rem}
+.lead{color:var(--muted);font-size:.875rem;margin:0 0 .75rem}
+
+/* ---------- cards ---------- */
+.list{display:flex;flex-direction:column;gap:.75rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem .85rem;position:relative}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.4rem;font-size:.75rem;color:var(--muted)}
+.tag{background:var(--chip);border-radius:5px;padding:.05rem .45rem}
+.tag.new{background:var(--accent);color:var(--accent-ink)}
+.zh{font-size:1.0625rem;font-weight:500;margin:0;line-height:1.6}
+.wrong{margin:.4rem 0 0;font-size:.875rem;color:var(--muted)}
+.wrong s{font-family:var(--en);text-decoration-color:var(--red);text-decoration-thickness:2px}
+.cap{display:block;width:100%;text-align:left;background:none;border:0;padding:0;margin:.7rem 0 0;cursor:pointer}
+.cap-text{font-family:var(--en);font-size:1.0625rem;line-height:1.85;color:var(--cap-ink);background:var(--cap-bg);padding:.2em .55em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cap-text.zhcap{font-family:var(--zh);font-size:.9375rem}
+.cap-hint{display:inline-flex;align-items:center;gap:.4rem;border:1.5px dashed var(--line);color:var(--muted);border-radius:8px;padding:.35rem .75rem;font-size:.875rem}
+.cap-hint::before{content:"CC";font-family:var(--en);font-weight:700;font-size:.6875rem;border:1.5px solid currentColor;border-radius:3px;padding:0 .2rem;line-height:1.3}
+.note{margin:.6rem 0 0;font-size:.875rem;color:var(--muted)}
+.pair{font-family:var(--en);font-weight:700;font-size:1.0625rem;margin:0}
+.foot{display:flex;align-items:center;justify-content:flex-end;gap:.4rem;margin-top:.75rem}
+.mk{border:1px solid var(--line);background:transparent;border-radius:999px;padding:.2rem .7rem;font-size:.8125rem;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:.35rem}
+.mk::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.5}
+.mk.unsure[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.mk.known[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.mk[aria-pressed="true"]::before{opacity:1}
+.tally{position:absolute;top:.9rem;right:.9rem;width:8px;height:8px;border-radius:50%}
+.tally.unsure{background:var(--red)}.tally.known{background:var(--green)}
+
+/* compare */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.7rem}
+.cmp.cmp-3{grid-template-columns:repeat(3,1fr)}
+.cmp-col{min-width:0;border-radius:10px;padding:.6rem .75rem;background:var(--chip);display:flex;flex-direction:column;gap:.2rem}
+.cmp-col .lab{font-size:.75rem;color:var(--muted);display:flex;align-items:center;gap:.3rem}
+.cmp-col .lab::before{font-weight:700;font-family:var(--en)}
+.cmp-col.bad .lab::before{content:"✕";color:var(--red)}
+.cmp-col.good .lab::before{content:"✓";color:var(--green)}
+.cmp-col .w{font-size:1rem;font-weight:700;overflow-wrap:anywhere;line-height:1.4}
+.cmp-col.bad .w{font-weight:400;color:var(--muted);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.cmp-col.good{background:color-mix(in srgb,var(--green) 13%,var(--surface))}
+.cmp-col .use{font-size:.875rem;line-height:1.5}
+@media (max-width:520px){.cmp.cmp-3{grid-template-columns:1fr}}
+/* terms */
+.terms{display:grid;grid-template-columns:1fr;gap:.5rem}
+.term{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;display:flex;flex-direction:column;gap:.15rem}
+.term .zh{font-size:1rem}
+.term .cap{margin-top:.35rem}
+.term .cap-text{font-size:1rem}
+.term .tags{margin:0}
+
+/* recite */
+.deck{display:flex;gap:.4rem;margin:.25rem 0 1rem;flex-wrap:wrap}
+.stage{max-width:620px;margin:0 auto}
+.prog{display:flex;align-items:center;gap:.75rem;font-size:.8125rem;color:var(--muted);margin-bottom:.75rem}
+.bar{flex:1;height:4px;border-radius:2px;background:var(--chip);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .2s}
+.flash{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.75rem 1.4rem 1.4rem;min-height:260px;display:flex;flex-direction:column;cursor:pointer}
+.flash .zh{font-size:1.375rem;line-height:1.55;font-weight:600}
+.flash .cap-text{font-size:1.1875rem}
+.flash .spacer{flex:1}
+.flash .hintline{color:var(--muted);font-size:.8125rem;margin-top:1.25rem}
+.answer{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1rem}
+.big{border:0;border-radius:12px;padding:.9rem;font-size:1rem;font-weight:700;cursor:pointer}
+.big.unsure{background:color-mix(in srgb,var(--red) 14%,var(--surface));color:var(--red)}
+.big.known{background:color-mix(in srgb,var(--green) 16%,var(--surface));color:var(--green)}
+.big.primary{background:var(--accent);color:var(--accent-ink)}
+.big.ghost{background:var(--chip);color:var(--ink)}
+.keys{color:var(--muted);font-size:.75rem;text-align:center;margin-top:.75rem;display:none}
+.done{text-align:center;padding:2rem 1rem}
+.done h2{font-size:1.25rem;margin:0 0 .5rem}
+.done p{color:var(--muted);margin:0 0 1.25rem}
+.done .answer{max-width:420px;margin:0 auto}
+
+.empty{color:var(--muted);text-align:center;padding:3rem 1rem;font-size:.9375rem}
+.status{font-size:.8125rem;color:var(--muted);margin:.5rem 0 0}
+
+/* ---------- desktop ---------- */
+@media (min-width:900px){
+  .shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+  .top,.tabbar{display:none}
+  .side{display:flex;flex-direction:column;gap:1.25rem;position:sticky;top:0;height:100vh;padding:1.75rem 1.25rem;border-right:1px solid var(--line);background:var(--surface)}
+  .side h1{font-size:1.25rem;margin:0;font-weight:700}
+  .side nav{display:flex;flex-direction:column;gap:2px}
+  .side nav a{display:flex;justify-content:space-between;align-items:center;padding:.55rem .75rem;border-radius:9px;text-decoration:none;color:var(--ink);font-size:.9375rem}
+  .side nav a:hover{background:var(--chip)}
+  .side nav a[aria-current="page"]{background:var(--ink);color:var(--bg);font-weight:600}
+  .side nav a .n{font-family:var(--en);font-size:.8125rem;opacity:.7}
+  .side .meter{font-size:.8125rem;color:var(--muted)}
+  .side .meter .bar{margin:.4rem 0}
+  .side .sync{margin-top:auto;font-size:.75rem;color:var(--muted);line-height:1.5}
+  main{padding:2rem 2.5rem 3rem;max-width:880px}
+  .chips{margin:0;padding:0;flex-wrap:wrap}
+  .terms{grid-template-columns:1fr 1fr}
+  .keys{display:block}
+  .flash{min-height:300px;padding:2.25rem 2rem 1.75rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" aria-label="导航">
+    <h1 class="en">Sandra’s Lines</h1>
+    <nav id="sideNav"></nav>
+    <label class="switch"><input type="checkbox" class="enToggle"> 显示全部英文</label>
+    <div class="meter" id="meter"></div>
+    <div class="sync" id="syncInfo"></div>
+  </aside>
+  <div>
+    <header class="top">
+      <h1 class="en">Sandra’s Lines</h1>
+      <label class="switch"><input type="checkbox" class="enToggle"> 英文</label>
+    </header>
+    <main id="main" tabindex="-1"></main>
+  </div>
+</div>
+<nav class="tabbar" id="tabbar" aria-label="分类"></nav>
+
+<script>
+const TABS=[
+  {id:"patterns",type:"pattern",label:"句型",lead:"换掉名词就能直接套用的句子骨架。"},
+  {id:"native",type:"native",label:"避坑",lead:"左边是中文思维容易直出的写法，右边是海外团队实际会用的说法。"},
+  {id:"confusable",type:"confusable",label:"选词",lead:"意思相近的词并排对照，看清各自用在哪儿。"},
+  {id:"terms",type:"term",label:"术语",lead:"按领域分组，连同搭配一起记。"},
+  {id:"recite",label:"背诵"}
+];
+const S={entries:[],meta:null,marks:{},loading:true,slow:false,error:null,noProgress:false,
+  tab:"patterns",scene:{},q:"",showEn:false,open:new Set(),
+  r:{deck:"list",queue:[],i:0,flipped:false,known:0,unsure:0,active:false}};
+
+try{S.showEn=localStorage.getItem("showEn")==="1"}catch(e){}
+
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const byType=t=>S.entries.filter(e=>e.type===t).sort((a,b)=>(b.count||1)-(a.count||1)||(a.order||0)-(b.order||0));
+const latestBatch=()=>{const b=S.meta&&S.meta.batches;return b&&b.length>1?b[b.length-1].id:null};
+
+function readHash(){const h=location.hash.replace("#","");S.tab=TABS.some(t=>t.id===h)?h:"patterns"}
+readHash();
+addEventListener("hashchange",()=>{readHash();S.q="";render();document.getElementById("main").focus({preventScroll:true});scrollTo(0,0)});
+
+/* ---------- data (embedded snapshot) ---------- */
+const EMBED={"entries": [{"batch": 1, "count": 1, "en": "zoom in/out vs scale up/down", "items": [{"term": "zoom in/out", "use": "视图、画布的缩放"}, {"term": "scale up/down", "use": "组件、图形尺寸的缩放"}], "note": "视图、画布缩放用 zoom；组件、图形尺寸缩放用 scale。", "order": 1, "type": "confusable", "id": "c01"}, {"batch": 1, "count": 1, "en": "integrate vs merge vs embed", "items": [{"term": "integrate", "use": "功能、系统的整合"}, {"term": "merge", "use": "分支、数据、文件的合并"}, {"term": "embed", "use": "作为内部一部分嵌入"}], "note": "功能整合用 integrate；分支、数据合并用 merge；作为内部一部分嵌入用 embed。", "order": 2, "type": "confusable", "id": "c02"}, {"batch": 1, "count": 1, "en": "actionable vs viable", "items": [{"term": "actionable", "use": "可以马上动手推进"}, {"term": "viable", "use": "逻辑上可行，但未必马上启动"}], "note": "actionable 可以马上推进；viable 逻辑上可行，但未必马上启动。", "order": 3, "type": "confusable", "id": "c03"}, {"batch": 1, "count": 1, "en": "summarize vs consolidate", "items": [{"term": "summarize", "use": "概括要点"}, {"term": "consolidate", "use": "把多方信息归集整理"}], "note": "summarize 是概括；consolidate 是把多方信息归集整理。", "order": 4, "type": "confusable", "id": "c04"}, {"batch": 1, "count": 1, "en": "alert vs indicator", "items": [{"term": "alert", "use": "告警提示，提醒用户注意"}, {"term": "indicator", "use": "状态色块或标记，只表示状态"}], "note": "alert 是告警提示；indicator 只是状态色块或标记。", "order": 5, "type": "confusable", "id": "c05"}, {"batch": 1, "count": 2, "en": "popup vs modal vs toast", "items": [{"term": "popup", "use": "弹窗的通用说法"}, {"term": "modal", "use": "前端常用的模态弹窗"}, {"term": "toast", "use": "轻量消息提示"}], "note": "popup 通用；modal 是前端常用的模态弹窗；toast 是轻量消息提示。", "order": 6, "type": "confusable", "id": "c06"}, {"batch": 1, "count": 1, "en": "cancel renewal vs cancel subscription", "items": [{"term": "cancel renewal", "use": "只停自动续费，保留当前周期"}, {"term": "cancel subscription", "use": "退订整个服务"}], "note": "前者只停自动续费、保留当前周期；后者是退订整个服务。", "order": 7, "type": "confusable", "id": "c07"}, {"batch": 1, "count": 2, "en": "mobile platform vs mobile OS", "items": [{"term": "mobile platform", "use": "业务渠道，如应用商店"}, {"term": "mobile OS", "use": "操作系统：iOS / Android"}], "note": "platform 偏业务渠道（应用商店）；OS 指 iOS / Android。", "order": 8, "type": "confusable", "id": "c08"}, {"batch": 1, "count": 2, "en": "invoke vs load (iframe)", "items": [{"term": "invoke (iframe)", "use": "技术描述里的“调用”"}, {"term": "load (iframe)", "use": "更口语的“加载”"}], "note": "invoke 偏技术描述的“调用”；load 更口语的“加载”。", "order": 9, "type": "confusable", "id": "c09"}, {"batch": 1, "count": 1, "en": "Access denied vs No Access vs Unauthorized", "items": [{"term": "Access denied", "use": "报错、拦截访问"}, {"term": "No Access", "use": "按钮置灰时的提示"}, {"term": "Unauthorized", "use": "接口返回的状态"}], "note": "报错拦截用 Access denied；按钮置灰提示用 No Access；接口状态用 Unauthorized。", "order": 10, "type": "confusable", "id": "c10"}, {"batch": 1, "count": 1, "en": "requirement vs ticket", "items": [{"term": "requirement", "use": "讨论需求本身"}, {"term": "ticket", "use": "Jira 里的具体单子"}], "note": "讨论需求本身用 requirement；在 Jira 里指单子用 ticket。", "order": 11, "type": "confusable", "id": "c11"}, {"batch": 1, "count": 1, "en": "align vs consistency", "items": [{"term": "align", "use": "动词“对齐”，口语首选"}, {"term": "consistency", "use": "名词“一致性”，偏文档"}], "note": "align 是动词“对齐”，口语首选；consistency 是名词“一致性”，偏文档。", "order": 12, "type": "confusable", "id": "c12"}, {"batch": 1, "count": 1, "en": "between vs across", "items": [{"term": "between", "use": "两者之间"}, {"term": "across", "use": "多端、多个应用之间"}], "note": "两者之间用 between；多端、多个应用之间用 across。", "order": 13, "type": "confusable", "id": "c13"}, {"batch": 1, "count": 1, "en": "aggregated link count vs connection count", "items": [{"term": "aggregated link count", "use": "聚合链路数"}, {"term": "connection count", "use": "已连接的链路数量"}], "note": "聚合链路数和连接数量是两个指标，不要混用。", "order": 14, "tip": "两个是不同指标，不要混用。", "type": "confusable", "id": "c14"}, {"batch": 1, "count": 1, "en": "out of scope", "note": "工单、评审里最高频的说法。", "order": 1, "scene": "评审沟通", "type": "native", "wrong": "not in the requirement", "zh": "不在本次需求中", "id": "n01"}, {"batch": 1, "count": 1, "en": "actionable solution", "note": "强调能马上动手执行。", "order": 2, "scene": "评审沟通", "type": "native", "wrong": "forward-movable solution", "zh": "可推进的方案", "id": "n02"}, {"batch": 1, "count": 3, "en": "failed charge / the charge failed", "note": "订阅支付场景的固定说法。", "order": 3, "scene": "技术与系统", "type": "native", "wrong": "deduction failed", "zh": "扣款失败", "id": "n03"}, {"batch": 1, "count": 2, "en": "iOS", "note": "直接写系统名。", "order": 4, "scene": "技术与系统", "type": "native", "wrong": "Apple system", "zh": "苹果系统", "id": "n04"}, {"batch": 1, "count": 1, "en": "native payment sheet", "note": "Apple 生态的标准说法。", "order": 5, "scene": "技术与系统", "type": "native", "wrong": "system payment page", "zh": "系统支付页", "id": "n05"}, {"batch": 1, "count": 1, "en": "engineering", "note": "海外产品团队的习惯说法。", "order": 6, "scene": "评审沟通", "type": "native", "wrong": "R&D", "zh": "研发（团队）", "id": "n06"}, {"batch": 1, "count": 1, "en": "the Chinese mainland", "note": "下拉选项空间小时可以只写 Mainland。", "order": 7, "scene": "UI 文案", "type": "native", "wrong": "China mainland", "zh": "中国大陆", "id": "n07"}, {"batch": 1, "count": 1, "en": "We detected …", "note": "UI 文案避免机器腔。", "order": 8, "scene": "UI 文案", "type": "native", "wrong": "It is detected that …", "zh": "检测到……", "id": "n08"}, {"batch": 1, "count": 1, "en": "reposition", "note": "一个动词就够了。", "order": 9, "scene": "评审沟通", "type": "native", "wrong": "adjust the position", "zh": "调整位置", "id": "n09"}, {"batch": 1, "count": 1, "en": "consolidate", "note": "把多条信息归集整理。", "order": 10, "scene": "评审沟通", "type": "native", "wrong": "sort out", "zh": "梳理", "id": "n10"}, {"batch": 1, "count": 1, "en": "Select the All Groups option", "note": "前者容易被理解成逐个勾选全部分组。", "order": 11, "scene": "UI 文案", "type": "native", "wrong": "select all groups", "zh": "选择「所有组」", "id": "n11"}, {"batch": 1, "count": 1, "en": "in ten-thousands", "note": "英文没有“万”这个量词。", "order": 12, "scene": "UI 文案", "type": "native", "wrong": "in units of wan", "zh": "以「万」为单位", "id": "n12"}, {"batch": 1, "count": 1, "en": "screen off", "note": "sleep 指整机休眠，不是屏幕关闭。", "order": 13, "scene": "技术与系统", "type": "native", "wrong": "sleep", "zh": "息屏", "id": "n13"}, {"batch": 1, "count": 2, "en": "LIVE", "note": "On Air 偏广电演播室；互联网直播角标用 LIVE。", "order": 14, "scene": "UI 文案", "type": "native", "wrong": "On Air", "zh": "直播中", "id": "n14"}, {"batch": 1, "count": 1, "en": "user expectations", "note": "对外文案更自然。", "order": 15, "scene": "评审沟通", "type": "native", "wrong": "user psychology", "zh": "用户心理", "id": "n15"}, {"batch": 1, "count": 2, "en": "tap", "note": "移动端交互用 tap。", "order": 16, "scene": "UI 文案", "type": "native", "wrong": "click", "zh": "（手机上）点击", "id": "n16"}, {"batch": 1, "count": 1, "en": "change log / release notes", "note": "开发场景常用。", "order": 17, "scene": "评审沟通", "type": "native", "wrong": "modify document", "zh": "修改说明文档", "id": "n17"}, {"batch": 1, "count": 1, "en": "Based on the above understanding, would this workflow be acceptable?", "note": "workflow 是产品、交互里“流程”的标准用词。", "order": 1, "recite": true, "scene": "确认理解", "type": "pattern", "zh": "基于上述理解，这样的流程可以吗？", "id": "p01"}, {"batch": 1, "count": 1, "en": "You’re looking for an alert-style design, right?", "note": "句尾加 right? 是 IM 里最自然的确认方式。", "order": 2, "recite": true, "scene": "确认理解", "type": "pattern", "zh": "你想要类似告警提示类的设计，对吗？", "id": "p02"}, {"batch": 1, "count": 1, "en": "The “X” you mentioned is similar to Y, right?", "note": "正式版：The pattern you referred to resembles … Is this correct?", "order": 3, "recite": false, "scene": "确认理解", "type": "pattern", "zh": "你说的 X 就像我们现有的 Y，对吗？", "id": "p03"}, {"batch": 1, "count": 1, "en": "If that is the case, … Is this correct?", "note": "IM 里可以说 If so, … Is that right?", "order": 4, "recite": true, "scene": "确认理解", "type": "pattern", "zh": "如果是这样的话，……对吗？", "id": "p04"}, {"batch": 1, "count": 1, "en": "Based on the current situation, the proposed solutions are as follows:", "note": "IM 简洁版：Given the current status, here are our suggestions:", "order": 5, "recite": true, "scene": "提方案", "type": "pattern", "zh": "基于目前的情况，方案建议是：", "id": "p05"}, {"batch": 1, "count": 1, "en": "Would this approach be acceptable? Do you have other suggestions?", "note": "other suggestions 也可以换成 alternative ideas。", "order": 6, "recite": true, "scene": "提方案", "type": "pattern", "zh": "这样可接受吗？或者有其他想法？", "id": "p06"}, {"batch": 1, "count": 1, "en": "Could you share your thoughts? Shall we move forward with this?", "note": "move forward / proceed：推进需求，产品协作高频词。", "order": 7, "recite": true, "scene": "提方案", "type": "pattern", "zh": "你觉得怎么样，是否需要推进？", "id": "p07"}, {"batch": 1, "count": 1, "en": "This is an actionable solution we can proceed with.", "note": "actionable 强调可以马上动手推进。", "order": 8, "recite": true, "scene": "提方案", "type": "pattern", "zh": "这是我们可以推进的方案。", "id": "p08"}, {"batch": 1, "count": 1, "en": "This is out of scope for the current requirement.", "note": "工单里可以简写：Out of scope for this ticket.", "order": 9, "recite": true, "scene": "范围与优先级", "type": "pattern", "zh": "不在本次的需求中。", "id": "p09"}, {"batch": 1, "count": 1, "en": "This requirement can be considered alongside xxx.", "note": "在 Jira 里可以把 requirement 换成 ticket。", "order": 10, "recite": true, "scene": "范围与优先级", "type": "pattern", "zh": "这个需求可以与 xxx 一起考虑。", "id": "p10"}, {"batch": 1, "count": 1, "en": "Feel free to let me know if there are any items you’d like me to prioritize.", "note": "prioritize 是“优先处理”最地道的说法。", "order": 11, "recite": true, "scene": "范围与优先级", "type": "pattern", "zh": "如果你有想优先调整的内容可以告诉我。", "id": "p11"}, {"batch": 1, "count": 1, "en": "Could you please take a look at my branch xxx when you have time?", "note": "IM 简洁版：Please check my branch xxx when you’re free.", "order": 12, "recite": true, "scene": "协作交接", "type": "pattern", "zh": "有空你可以看下我的分支 xxx。", "id": "p12"}, {"batch": 1, "count": 1, "en": "Once you finish your changes, I can help with the final optimizations on top of your branch.", "note": "on top of your branch 比 based on 更贴合研发语境。", "order": 13, "recite": true, "scene": "协作交接", "type": "pattern", "zh": "当你完成修改后，我可以基于你的分支做最后的优化。", "id": "p13"}, {"batch": 1, "count": 1, "en": "I’ll keep working on this alignment.", "note": "", "order": 14, "recite": false, "scene": "协作交接", "type": "pattern", "zh": "对齐工作我会持续进行。", "id": "p14"}, {"batch": 1, "count": 1, "en": "Sorry, this feature wasn’t part of the design; it was added by engineering.", "note": "was not part of the design 比 not designed 更准确：不在设计范围内。", "order": 15, "recite": true, "scene": "协作交接", "type": "pattern", "zh": "不好意思，这个功能没有被设计过，是研发自己加的。", "id": "p15"}, {"batch": 1, "count": 1, "en": "I’m on the subway. I’ll send it to you once I get to the office.", "note": "subway 是美式，metro 英美通用。", "order": 16, "recite": false, "scene": "协作交接", "type": "pattern", "zh": "我在地铁上，到公司我再发给你。", "id": "p16"}, {"batch": 1, "count": 1, "en": "Our plan: xxx will first align it with the design system, and then I’ll work on it again.", "note": "想表达“核对检查”可以用 cross-check against the design system。", "order": 17, "recite": false, "scene": "协作交接", "type": "pattern", "zh": "我们计划：xxx 先对齐设计系统，然后我再做一遍。", "id": "p17"}, {"batch": 1, "count": 1, "en": "It depends on whether the subscription was made via the app or the web.", "note": "被动语态 was made 描述用户之前完成的订阅；技术文档偏好 via。", "order": 18, "recite": true, "scene": "需求描述", "type": "pattern", "zh": "它取决于通过 app 还是 web 订阅的。", "id": "p18"}, {"batch": 1, "count": 1, "en": "This interaction is inspired by the native camera feature on iPhone.", "note": "inspired by 比 reference 更贴合交互设计里的“借鉴”。", "order": 19, "recite": true, "scene": "需求描述", "type": "pattern", "zh": "这个交互参考了 iPhone 系统相机。", "id": "p19"}, {"batch": 1, "count": 2, "en": "The design goal is to support …", "note": "也可以写成 This design aims to allow …", "order": 20, "recite": false, "scene": "需求描述", "type": "pattern", "zh": "设计目标是为了满足……", "id": "p20"}, {"batch": 1, "count": 1, "en": "Show a red alert when any connected link is disconnected.", "note": "只是色块标记时用 red indicator。", "order": 21, "recite": false, "scene": "需求描述", "type": "pattern", "zh": "当连接的链路中有掉线的，显示红色提醒。", "id": "p21"}, {"batch": 1, "count": 1, "en": "Currently, objects created within the last 7 days are displayed by default.", "note": "要严谨区分自然周时，用 last 7 days 而不是 last week。", "order": 22, "recite": false, "scene": "需求描述", "type": "pattern", "zh": "目前，默认展示最近 7 天创建的 object。", "id": "p22"}, {"batch": 1, "count": 2, "en": "Allow the Group filter to be empty.", "note": "allow … to be empty 是前后端最习惯的表述；也可以说 left empty。", "order": 23, "recite": true, "scene": "需求描述", "type": "pattern", "zh": "支持 Group filter 为空。", "id": "p23"}, {"batch": 1, "count": 1, "en": "After clicking the button, display the modal before invoking the iframe.", "note": "invoke the iframe 偏技术描述，load the iframe 更口语。", "order": 24, "recite": false, "scene": "需求描述", "type": "pattern", "zh": "在点击按钮之后、调用 iframe 之前显示弹窗。", "id": "p24"}, {"batch": 1, "count": 2, "en": "Format settings apply only to devices added after saving.", "note": "后半句：Devices already in the meeting must be re-added to take effect.", "order": 25, "recite": true, "scene": "需求描述", "type": "pattern", "zh": "格式配置只对保存后新加入的设备生效。", "id": "p25"}, {"batch": 1, "count": 1, "en": "Tapping the button redirects to the mobile OS subscription platform to complete the payment flow.", "note": "移动端用 tap；跳转用 redirect to。", "order": 26, "recite": true, "scene": "需求描述", "type": "pattern", "zh": "点击按钮跳转到手机系统的订阅平台完成支付。", "id": "p26"}, {"batch": 1, "count": 1, "en": "Each click zooms in or out in increments of 0.1.", "note": "in increments of 0.1：以 0.1 为步长。", "order": 27, "recite": false, "scene": "需求描述", "type": "pattern", "zh": "每点击一次按 0.1 的倍数放大或缩小。", "id": "p27"}, {"batch": 1, "count": 1, "en": "Add validation before account deletion: check whether there is an active subscription.", "note": "validation / checks 都可以指前端逻辑判断。", "order": 28, "recite": false, "scene": "需求描述", "type": "pattern", "zh": "删除账号前增加判断：是否存在活跃订阅。", "id": "p28"}, {"batch": 1, "count": 1, "en": "Maybe I should reposition this description.", "note": "reposition 一个词就表达了“调整位置”。", "order": 29, "recite": true, "scene": "协作交接", "type": "pattern", "zh": "也许我应该调整这段描述的位置。", "id": "p29"}, {"batch": 1, "count": 1, "en": "I’ve consolidated the above points.", "note": "consolidate 强调把多条信息归集整理。", "order": 30, "recite": true, "scene": "协作交接", "type": "pattern", "zh": "梳理了综上所述的内容。", "id": "p30"}, {"batch": 1, "count": 1, "en": "auto-renewal", "order": 1, "scene": "订阅支付", "type": "term", "zh": "自动续订", "id": "t01"}, {"batch": 1, "count": 1, "en": "payment attempt", "order": 2, "scene": "订阅支付", "type": "term", "zh": "尝试支付", "id": "t02"}, {"batch": 1, "count": 1, "en": "original payment option", "order": 3, "scene": "订阅支付", "type": "term", "zh": "原支付方式", "id": "t03"}, {"batch": 1, "count": 1, "en": "Payment Pending Confirmation", "note": "面向用户的状态文案；后台状态 Uncertain 不直接展示。", "order": 4, "scene": "订阅支付", "type": "term", "zh": "支付待确认", "id": "t04"}, {"batch": 1, "count": 1, "en": "proceed with the system payment flow", "order": 5, "scene": "订阅支付", "type": "term", "zh": "走系统支付流程", "id": "t05"}, {"batch": 1, "count": 1, "en": "swap plan benefits", "order": 6, "scene": "订阅支付", "type": "term", "zh": "更换套餐权益", "id": "t06"}, {"batch": 1, "count": 1, "en": "redemption code", "order": 7, "scene": "订阅支付", "type": "term", "zh": "兑换码", "id": "t07"}, {"batch": 1, "count": 2, "en": "active subscription", "order": 8, "scene": "订阅支付", "type": "term", "zh": "活跃订阅", "id": "t08"}, {"batch": 1, "count": 1, "en": "redirect to", "order": 9, "scene": "交互 UI", "type": "term", "zh": "跳转到", "id": "t09"}, {"batch": 1, "count": 2, "en": "entry", "order": 10, "scene": "交互 UI", "type": "term", "zh": "入口", "id": "t10"}, {"batch": 1, "count": 1, "en": "trigger condition(s)", "note": "流程图、摘要里可以只写 Trigger。", "order": 11, "scene": "交互 UI", "type": "term", "zh": "触发条件", "id": "t11"}, {"batch": 1, "count": 1, "en": "drag to reposition", "order": 12, "scene": "交互 UI", "type": "term", "zh": "拖拽调整位置", "id": "t12"}, {"batch": 1, "count": 1, "en": "long-press", "order": 13, "scene": "交互 UI", "type": "term", "zh": "长按", "id": "t13"}, {"batch": 1, "count": 1, "en": "minimizable window", "order": 14, "scene": "交互 UI", "type": "term", "zh": "可最小化窗口", "id": "t14"}, {"batch": 1, "count": 1, "en": "right-hand sidebar", "order": 15, "scene": "交互 UI", "type": "term", "zh": "右侧边栏", "id": "t15"}, {"batch": 1, "count": 1, "en": "aspect ratio / crop / black bars", "order": 16, "scene": "交互 UI", "type": "term", "zh": "宽高比 / 裁切 / 黑边", "id": "t16"}, {"batch": 1, "count": 1, "en": "in increments of 0.1", "order": 17, "scene": "交互 UI", "type": "term", "zh": "以 0.1 为步长", "id": "t17"}, {"batch": 1, "count": 2, "en": "take effect", "order": 18, "scene": "交互 UI", "type": "term", "zh": "生效", "id": "t18"}, {"batch": 1, "count": 2, "en": "root group", "order": 19, "scene": "权限与数据", "type": "term", "zh": "根组", "id": "t19"}, {"batch": 1, "count": 1, "en": "assign permissions", "order": 20, "scene": "权限与数据", "type": "term", "zh": "分配权限", "id": "t20"}, {"batch": 1, "count": 2, "en": "leave the filter empty", "order": 21, "scene": "权限与数据", "type": "term", "zh": "筛选条件置空", "id": "t21"}, {"batch": 1, "count": 1, "en": "validation / checks", "order": 22, "scene": "权限与数据", "type": "term", "zh": "校验", "id": "t22"}, {"batch": 1, "count": 1, "en": "aggregated link count", "order": 23, "scene": "网络链路", "type": "term", "zh": "聚合链路数", "id": "t23"}, {"batch": 1, "count": 1, "en": "link drops / disconnected", "order": 24, "scene": "网络链路", "type": "term", "zh": "链路掉线", "id": "t24"}, {"batch": 1, "count": 1, "en": "bandwidth", "order": 25, "scene": "网络链路", "type": "term", "zh": "带宽", "id": "t25"}, {"batch": 1, "count": 2, "en": "Design System (DS)", "order": 26, "scene": "协作", "type": "term", "zh": "设计系统", "id": "t26"}, {"batch": 1, "count": 2, "en": "align with the DS", "order": 27, "scene": "协作", "type": "term", "zh": "和设计系统对齐", "id": "t27"}, {"batch": 1, "count": 1, "en": "tweaks", "order": 28, "scene": "协作", "type": "term", "zh": "轻量微调", "id": "t28"}, {"batch": 1, "count": 1, "en": "design files", "order": 29, "scene": "协作", "type": "term", "zh": "设计稿", "id": "t29"}, {"batch": 1, "count": 1, "en": "the respective PMs", "order": 30, "scene": "协作", "type": "term", "zh": "对应的 PM", "id": "t30"}, {"batch": 1, "count": 1, "en": "prod URL", "order": 31, "scene": "协作", "type": "term", "zh": "产品地址", "id": "t31"}], "meta": {"batches": [{"id": 1, "label": "第 1 批", "date": "2026-11-27", "entries": 92}], "updatedAt": "11 月 27 日"}};
+S.entries=EMBED.entries;S.meta=EMBED.meta;S.loading=false;
+try{S.marks=JSON.parse(localStorage.getItem("ewr-marks")||"{}")||{}}catch(e){S.marks={}}
+
+function setMark(id,val){
+  if(S.marks[id]===val&&!S.r.active) delete S.marks[id]; else S.marks[id]=val;
+  try{localStorage.setItem("ewr-marks",JSON.stringify(S.marks))}catch(e){S.noProgress=true}
+}
+
+/* ---------- views ---------- */
+function navHTML(cls){
+  return TABS.map(t=>{
+    const n=t.type?byType(t.type).length:S.entries.filter(e=>e.recite).length;
+    return `<a href="#${t.id}" ${S.tab===t.id?'aria-current="page"':""}><span>${t.label}</span><span class="n">${n||""}</span></a>`;
+  }).join("");
+}
+
+function capHTML(id,text,zhcap){
+  const shown=S.showEn||S.open.has(id);
+  return `<button class="cap" data-reveal="${esc(id)}" aria-expanded="${shown}">`+
+    (shown?`<span class="cap-text${zhcap?" zhcap":""}">${esc(text)}</span>`:`<span class="cap-hint">${zhcap?"点按看区别":"点按显示英文"}</span>`)+`</button>`;
+}
+function tagsHTML(e){
+  const t=[];
+  if(e.scene&&S.tab!=="terms") t.push(`<span class="tag">${esc(e.scene)}</span>`);
+  if((e.count||1)>1) t.push(`<span class="tag">问过 ${e.count} 次</span>`);
+  if(latestBatch()&&e.batch===latestBatch()) t.push(`<span class="tag new">新</span>`);
+  return t.length?`<div class="tags">${t.join("")}</div>`:"";
+}
+function marksHTML(e){
+  const m=S.marks[e.id];
+  return `<div class="foot"><button class="mk unsure" data-mark="unsure" data-id="${esc(e.id)}" aria-pressed="${m==="unsure"}">不熟</button><button class="mk known" data-mark="known" data-id="${esc(e.id)}" aria-pressed="${m==="known"}">认识</button></div>`;
+}
+function cardHTML(e){
+  const m=S.marks[e.id];
+  const dot=m?`<span class="tally ${m}" aria-label="${m==="known"?"已认识":"不熟"}"></span>`:"";
+  if(e.type==="confusable"){
+    const items=Array.isArray(e.items)?e.items:[];
+    if(!items.length) return `<article class="card">${dot}${tagsHTML(e)}<p class="pair">${esc(e.en)}</p><p class="note">${esc(e.note)}</p>${marksHTML(e)}</article>`;
+    return `<article class="card">${dot}${tagsHTML(e)}<div class="cmp${items.length>2?" cmp-3":""}">${items.map(i=>`<div class="cmp-col"><span class="w en">${esc(i.term)}</span><span class="use">${esc(i.use)}</span></div>`).join("")}</div>${e.tip?`<p class="note">${esc(e.tip)}</p>`:""}${marksHTML(e)}</article>`;
+  }
+  if(e.type==="native") return `<article class="card">${dot}${tagsHTML(e)}<p class="zh">${esc(e.zh)}</p><div class="cmp"><div class="cmp-col bad"><span class="lab">容易写成</span><span class="w en">${esc(e.wrong)}</span></div><div class="cmp-col good"><span class="lab">地道说法</span><span class="w en">${esc(e.en)}</span></div></div>${e.note?`<p class="note">${esc(e.note)}</p>`:""}${marksHTML(e)}</article>`;
+  const wrong="";
+  const shown=S.showEn||S.open.has(e.id);
+  const note=e.note&&shown?`<p class="note">${esc(e.note)}</p>`:"";
+  return `<article class="card">${dot}${tagsHTML(e)}<p class="zh">${esc(e.zh)}</p>${wrong}${capHTML(e.id,e.en)}${note}${marksHTML(e)}</article>`;
+}
+function termHTML(e){
+  const m=S.marks[e.id];
+  const dot=m?`<span class="tally ${m}"></span>`:"";
+  return `<div class="term card">${dot}<p class="zh">${esc(e.zh)}</p>${capHTML(e.id,e.en)}${e.note&&(S.showEn||S.open.has(e.id))?`<p class="note">${esc(e.note)}</p>`:""}</div>`;
+}
+
+function listView(tab){
+  const all=byType(tab.type);
+  const scenes=[...new Set(all.map(e=>e.scene).filter(Boolean))];
+  const scene=S.scene[tab.id]||"全部";
+  const q=S.q.trim().toLowerCase();
+  const items=all.filter(e=>(scene==="全部"||e.scene===scene)&&(!q||[e.zh,e.en,e.note,e.wrong,e.scene].join(" ").toLowerCase().includes(q)));
+  const chips=scenes.length>1?`<div class="chips" role="group" aria-label="按场景筛选">`+["全部",...scenes].map(s=>{
+    const c=s==="全部"?all.length:all.filter(e=>e.scene===s).length;
+    return `<button class="chip" data-scene="${esc(s)}" aria-pressed="${s===scene}">${esc(s)}<span class="c">${c}</span></button>`}).join("")+`</div>`:"";
+  const body=items.length?(tab.type==="term"?`<div class="terms">${items.map(termHTML).join("")}</div>`:`<div class="list">${items.map(cardHTML).join("")}</div>`)
+    :`<p class="empty">${q?"没有找到包含「"+esc(S.q)+"」的条目。":"这一类还没有内容。"}</p>`;
+  return `<p class="lead">${tab.lead}</p><div class="tools"><input class="search" type="search" placeholder="搜索中文或英文" value="${esc(S.q)}" aria-label="搜索">${chips}</div>${body}`;
+}
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function deckPool(d){
+  const sentences=S.entries.filter(e=>e.type==="pattern"||e.type==="native");
+  if(d==="list") return S.entries.filter(e=>e.recite);
+  if(d==="unsure") return S.entries.filter(e=>S.marks[e.id]==="unsure"&&e.type!=="confusable");
+  return sentences;
+}
+function startDeck(d){
+  const r=S.r;r.deck=d;r.queue=shuffle(deckPool(d).map(e=>e.id));r.i=0;r.flipped=false;r.known=0;r.unsure=0;r.active=r.queue.length>0;
+  render();
+}
+function reciteView(){
+  const r=S.r;
+  const decks=[["list","背诵清单"],["unsure","不熟的"],["all","全部句子"]];
+  const deckBar=`<div class="deck" role="group" aria-label="选择练习范围">${decks.map(([k,l])=>`<button class="chip" data-deck="${k}" aria-pressed="${r.deck===k}">${l}<span class="c">${deckPool(k).length}</span></button>`).join("")}</div>`;
+  if(!r.active&&r.queue.length===0){
+    const n=deckPool(r.deck).length;
+    return `<div class="stage">${deckBar}<div class="flash" style="cursor:default"><p class="zh">${n?"看中文，先在心里说出英文，再翻面核对。":r.deck==="unsure"?"还没有标记为不熟的条目。":"这里还没有内容。"}</p><div class="spacer"></div>${n?`<p class="hintline">本轮 ${n} 张，顺序随机</p>`:""}</div>${n?`<div class="answer" style="grid-template-columns:1fr"><button class="big primary" data-start="${r.deck}">开始</button></div>`:""}</div>`;
+  }
+  if(r.i>=r.queue.length){
+    return `<div class="stage">${deckBar}<div class="done"><h2>这一轮完成</h2><p>认识 ${r.known} 张，不熟 ${r.unsure} 张</p><div class="answer"><button class="big ghost" data-start="${r.deck}">再来一轮</button>${r.unsure?`<button class="big primary" data-start="unsure">只练不熟的</button>`:`<button class="big primary" data-start="all">练全部句子</button>`}</div></div></div>`;
+  }
+  const e=S.entries.find(x=>x.id===r.queue[r.i]);
+  if(!e){r.i++;return reciteView()}
+  const pct=Math.round(r.i/r.queue.length*100);
+  const back=r.flipped?`<span class="cap"><span class="cap-text">${esc(e.en)}</span></span>${e.note?`<p class="note">${esc(e.note)}</p>`:""}`:`<p class="hintline">点按卡片翻面</p>`;
+  const front=e.type==="term"?`<p class="zh">${esc(e.zh)}</p>`:`<p class="zh">${esc(e.zh)}</p>`;
+  return `<div class="stage">${deckBar}<div class="prog"><span class="en">${r.i+1} / ${r.queue.length}</span><div class="bar"><i style="width:${pct}%"></i></div></div>
+    <div class="flash" data-flip role="button" tabindex="0" aria-label="翻面">${front}<div class="spacer"></div>${back}</div>
+    ${r.flipped?`<div class="answer"><button class="big unsure" data-ans="unsure">不熟</button><button class="big known" data-ans="known">认识</button></div>`:`<div class="answer" style="grid-template-columns:1fr"><button class="big primary" data-flipbtn>翻面</button></div>`}
+    <p class="keys">空格翻面，← 不熟，→ 认识</p></div>`;
+}
+
+function render(){
+  document.getElementById("sideNav").innerHTML=navHTML();
+  document.getElementById("tabbar").innerHTML=navHTML();
+  document.querySelectorAll(".enToggle").forEach(i=>i.checked=S.showEn);
+  const total=S.entries.length,known=S.entries.filter(e=>S.marks[e.id]==="known").length;
+  document.getElementById("meter").innerHTML=total?`已认识 <span class="en">${known} / ${total}</span><div class="bar"><i style="width:${total?known/total*100:0}%"></i></div>`:"";
+  const m=S.meta;
+  document.getElementById("syncInfo").textContent=m?`已整理 ${m.batches?m.batches.length:0} 批，最近更新 ${m.updatedAt||""}`:"";
+  const main=document.getElementById("main");
+  const active=document.activeElement;const wasSearch=active&&active.classList&&active.classList.contains("search");const pos=wasSearch?active.selectionStart:0;
+  let html="";
+  if(S.error==="nodb") html=`<p class="empty">在 claude.ai 中打开这个页面，内容才会加载。</p>`;
+  else if(S.error) html=`<p class="empty">内容暂时加载不了，稍后刷新再试。</p>`;
+  else if(S.loading) html=`<p class="empty">${S.slow?"连接比较慢，内容还在加载。":"正在加载内容"}</p>`;
+  else if(!S.entries.length) html=`<p class="empty">还没有内容。在对话里说「同步豆包」，整理好的句子会出现在这里。</p>`;
+  else{
+    const tab=TABS.find(t=>t.id===S.tab);
+    html=tab.id==="recite"?reciteView():listView(tab);
+    if(S.noProgress) html+=`<p class="status">这个浏览器不允许保存进度，标记只在本次打开时有效。</p>`;
+  }
+  main.innerHTML=html;
+  if(wasSearch){const s=main.querySelector(".search");if(s){s.focus();try{s.setSelectionRange(pos,pos)}catch(e){}}}
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click",ev=>{
+  const t=ev.target.closest("[data-reveal],[data-mark],[data-scene],[data-deck],[data-start],[data-ans],[data-flip],[data-flipbtn]");
+  if(!t) return;
+  if(t.dataset.reveal!==undefined){const id=t.dataset.reveal;S.open.has(id)?S.open.delete(id):S.open.add(id);render();return}
+  if(t.dataset.mark){setMark(t.dataset.id,t.dataset.mark);render();return}
+  if(t.dataset.scene!==undefined){S.scene[S.tab]=t.dataset.scene;render();return}
+  if(t.dataset.deck){S.r.queue=[];S.r.active=false;S.r.deck=t.dataset.deck;render();return}
+  if(t.dataset.start){startDeck(t.dataset.start);return}
+  if(t.dataset.ans){answer(t.dataset.ans);return}
+  if(t.dataset.flip!==undefined||t.dataset.flipbtn!==undefined){S.r.flipped=!S.r.flipped;render();return}
+});
+function answer(v){const r=S.r;if(!r.flipped) return;const id=r.queue[r.i];setMark(id,v);r[v]++;r.i++;r.flipped=false;if(r.i>=r.queue.length) r.active=false;render()}
+document.addEventListener("input",ev=>{if(ev.target.classList.contains("search")){S.q=ev.target.value;render()}});
+document.addEventListener("change",ev=>{if(ev.target.classList.contains("enToggle")){S.showEn=ev.target.checked;S.open.clear();try{localStorage.setItem("showEn",S.showEn?"1":"0")}catch(e){}render()}});
+document.addEventListener("keydown",ev=>{
+  if(S.tab!=="recite"||!S.r.active||ev.target.closest("input")) return;
+  if(ev.key===" "||ev.key==="Enter"){ev.preventDefault();S.r.flipped=!S.r.flipped;render()}
+  else if(ev.key==="ArrowLeft") answer("unsure");
+  else if(ev.key==="ArrowRight") answer("known");
+});
+render();
+</script>
+</body>
+</html>
